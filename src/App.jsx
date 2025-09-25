@@ -7,8 +7,6 @@ import Navbar from "./ui/Navbar.jsx";
 import Home from "./pages/Home.jsx";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
       <div className="app-container">
 
