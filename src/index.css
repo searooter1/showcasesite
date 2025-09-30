@@ -1,4 +1,4 @@
-/* Week 3 - Day 2: Enhance styling for performance with optimized images ... */
+/* Week 3 - Day 2: Enhanced styling without sidebar */
 /* Uses Autoprefixer for compatibility and responsive design */
 :root {
   --bg: #ffffff;
@@ -92,24 +92,27 @@ button:focus-visible {
 .app-container {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 1fr;
   min-height: 100vh;
+  justify-items: center;
 }
 
 .header {
-  grid-column: 1 / -1;
+  grid-column: 1;
   background: linear-gradient(135deg, #2c3e50, #34495e);
   color: white;
   padding: var(--space-4);
   text-align: center;
   box-shadow: var(--shadow);
+  width: 100%;
 }
 
 .navbar {
-  grid-column: 1 / -1;
+  grid-column: 1;
   background-color: #34495e;
   padding: var(--space-2) var(--space-4);
   box-shadow: var(--shadow);
+  width: 100%;
 }
 .navbar ul {
   list-style: none;
@@ -133,37 +136,23 @@ button:focus-visible {
   background-color: rgba(255,255,255,0.12);
 }
 
-.sidebar {
-  grid-row: 3;
-  grid-column: 1;
-  background-color: var(--surface);
-  padding: var(--space-4);
-  border-right: 1px solid var(--border);
-}
-.sidebar h3 {
-  margin-bottom: var(--space-3);
-}
-.sidebar ul {
-  margin: 0;
-  padding-left: 1rem;
-  color: var(--muted);
-}
-
 .content {
   grid-row: 3;
-  grid-column: 2;
+  grid-column: 1;
   padding: var(--space-5);
-  max-width: 1100px;
+  max-width: 900px;
   width: 100%;
+  margin: 0 auto;
   overflow-x: hidden;
 }
 
 .footer {
-  grid-column: 1 / -1;
+  grid-column: 1;
   background-color: #2c3e50;
   color: white;
   padding: var(--space-3);
   text-align: center;
+  width: 100%;
 }
 
 .card {
@@ -226,22 +215,10 @@ img {
   border-radius: var(--radius);
 }
 
-/* Week 3 - Day 2: Ensure responsive image sizing */
+/* Responsive adjustments */
 @media (max-width: 900px) {
-  .app-container {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto 1fr auto;
-  }
-  .sidebar {
-    grid-column: 1;
-    grid-row: 3;
-    padding: var(--space-3);
-  }
   .content {
-    grid-column: 1;
-    grid-row: 4;
     padding: var(--space-3);
-    overflow-x: hidden;
   }
   .card {
     padding: var(--space-2);
