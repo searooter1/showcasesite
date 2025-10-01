@@ -1,6 +1,6 @@
 import {useParams} from "react-router";
 import products from "../data/products.json";
-import ProductCard from "../ui/ProductCard.jsx";
+//import ProductCard from "../ui/ProductCard.jsx";
 
 function ProductDetail() {
     const { id } = useParams();
