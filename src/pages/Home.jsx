@@ -1,11 +1,9 @@
 function Home() {
     return (
-        <>
             <section className="card">
                 <h1>Product Showcase</h1>
                 <p>Welcome to the Product Showcase Website!</p>
             </section>
-        </>
     );
 }
 

@@ -6,10 +6,9 @@ import Header from "./ui/Header.jsx";
 import Navbar from "./ui/Navbar.jsx";
 import Home from "./pages/Home.jsx";
 import Products from "./pages/Products.jsx";
-import Product from "./pages/Product.jsx";
+import ProductDetail from "./pages/ProductDetail.jsx";
 
 function App() {
-
     function Layout() {
         return (
             <div className="app-container">
@@ -32,9 +31,9 @@ function App() {
                         <Products/>
                     </Suspense>
                 }/>
-                <Route path="/product/:id" element={
+                <Route path="/productdetail/:id" element={
                     <Suspense fallback={<div>Loading Product...</div>}>
-                        <Product/>
+                        <ProductDetail/>
                     </Suspense>
                 }/>
             </Route>

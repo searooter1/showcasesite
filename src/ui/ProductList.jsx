@@ -1,16 +1,19 @@
 import ProductCard from "./ProductCard.jsx";
+import products from "../data/products.json";
+import {useNavigate} from "react-router";
 
-function ProductList({products = []}) {
+function ProductList() {
+
+    const navigate = useNavigate();
+
     return(
-        <>
-            <ul className="product-list">
-                {products.map((item, index) => (
-                    <li key={index} className="product-list-item">
-                        <ProductCard product={item}/>
-                    </li>
-                ))}
-            </ul>
-        </>
+        <ul className="product-list">
+            {products.map((item, index) => (
+                <button key={index} className="card" onClick={() => navigate("/productdetail/" + item.id)}>
+                    <ProductCard product={item}/>
+                </button>
+            ))}
+        </ul>
     );
 }
 
