@@ -15,14 +15,10 @@ function ProductDetail() {
 
     return (
         <section className="card">
-            <h1>Product {id}</h1>
-
-            <section className="card">
-                <h2>{product.name}</h2>
-                <h3>${product.price}</h3>
-                <p>{product.description}</p>
-                <img src={`/assets/${product.image}`} alt="Product Image"/>
-            </section>
+            <h2>{product.name}</h2>
+            <h3>${product.price}</h3>
+            <p>{product.description}</p>
+            <img src={`/assets/${product.image}`} alt="Product Image"/>
         </section>
     );
 }

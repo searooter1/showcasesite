@@ -1,9 +1,9 @@
 import ProductCard from "./ProductCard.jsx";
 import products from "../data/products.json";
 import {useNavigate} from "react-router";
+import {useContext} from "react";
 
 function ProductList() {
-
     const navigate = useNavigate();
 
     return(
