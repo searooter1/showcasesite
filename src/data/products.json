@@ -3,49 +3,49 @@
     "id": 1,
     "name": "Product 1",
     "price": 12.25,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description"
   },
   {
     "id": 2,
     "name": "Product 2",
     "price": 20.50,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description 2"
   },
   {
     "id": 3,
     "name": "Fake Product",
     "price": 14.99,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description 3"
   },
   {
     "id": 4,
     "name": "False Product",
     "price": 12.35,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description 4"
   },
   {
     "id": 5,
     "name": "Faux Product",
     "price": 100.95,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description 5"
   },
   {
     "id": 6,
     "name": "Impossible Product",
     "price": 45.00,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description 6"
   },
   {
     "id": 7,
     "name": "Improbable Product",
     "price": 75.99,
-    "image": "testimg.svg",
+    "image": "/images/testimg.svg",
     "description": "Test Description 7"
   }
 ]
