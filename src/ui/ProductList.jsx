@@ -24,7 +24,7 @@ function ProductList() {
 
             <ul className="product-list">
                 {filteredProducts.map((product) => (
-                    <button key={product.id} className="card" onClick={() => navigate("/productdetail/" + product.id)}>
+                    <button key={product.id} onClick={() => navigate("/productdetail/" + product.id)}>
                         <ProductCard product={product}/>
                     </button>
                 ))}
