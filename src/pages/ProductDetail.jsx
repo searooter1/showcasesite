@@ -1,11 +1,14 @@
 import {useParams} from "react-router";
-import products from "../data/products.json";
+import {useContext} from "react";
+import {ProductsContext} from "../context/ProductsContext.js";
 //import ProductCard from "../ui/ProductCard.jsx";
 
 function ProductDetail() {
     const { id } = useParams();
 
     const productIndex = parseInt(id);
+
+    const {products} = useContext(ProductsContext);
 
     const product = products[productIndex - 1];
 
