@@ -17,14 +17,29 @@
   </header>
   <nav class="navbar" aria-label="Main Navigation">
     <ul>
-      <li><a href="#" aria-current="page">Home</a></li>
-      <li><a href="#">Products</a></li>
+      <li><a href="#">Home</a></li>
+      <li><a href="#" aria-current="page">Products</a></li>
     </ul>
   </nav>
   <main>
-    <section class="card">
-      <h1>Product Showcase</h1>
-      <p>Welcome to the Product Showcase Website!</p>
+    <section>
+      <select name="value" id="value-filter-select">
+        <option value="999">See all</option>
+        <option value="10">Less than $10</option>
+        <option value="20">less than $20</option>
+        <option value="40">less than $40</option>
+      </select>
+
+      <ul class="product-list">
+        <li>
+          <a href="#" class="product-card">
+            <h3>Product 1</h3>
+            <p>$15.00</p>
+            <img class="product-image" src="/assets/images/testimg.svg" alt="Product 1">
+          </a>
+        </li>
+      </ul>
+
     </section>
   </main>
   <footer class="footer">

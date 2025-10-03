@@ -34,7 +34,7 @@ function App() {
                             <Products/>
                         </Suspense>
                     }/>
-                    <Route path="/productdetail/:id" element={
+                    <Route path="/product/:id" element={
                         <Suspense fallback={<div>Loading Product...</div>}>
                             <ProductDetail/>
                         </Suspense>
