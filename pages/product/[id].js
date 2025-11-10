@@ -1,0 +1,39 @@
+import {useContext} from "react";
+import {ProductsContext} from "@/components/ProductsContext";
+import {useRouter} from "next/router";
+import Header from "@/components/Header";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+//import ProductCard from "../ui/ProductCard.js";
+
+export default function ProductDetail() {
+
+    const router = useRouter();
+
+    const { id } = router.query;
+    const productIndex = parseInt(id);
+
+    const {products} = useContext(ProductsContext);
+
+    const product = products[productIndex - 1];
+
+    if (!product) {
+        return <p>Product not found.</p>;
+    }
+
+    return (
+        <div className="app-container">
+            <Header title="Product Showcase" />
+            <Navbar links={['Home', 'Products']} />
+            <main className="content">
+                <section className="card">
+                    <h2>{product.name}</h2>
+                    <h3>${product.price}</h3>
+                    <p>{product.description}</p>
+                    <img src={`/assets/${product.image}`} alt="Product Image"/>
+                </section>
+            </main>
+            <Footer />
+        </div>
+    );
+}

@@ -1,8 +1,10 @@
-import {useState} from "react";
-import {ProductsContext} from "./ProductsContext.js";
+import {createContext, useState} from 'react'
 import ProductsData from "../data/products.json";
 
-export default function ProductsProvider( {children} ) {
+// Components will access this via useContext
+export const ProductsContext = createContext(null)
+
+export function ProductsProvider( {children} ) {
     const [products, setProducts] = useState(ProductsData);
 
     return (
@@ -11,3 +13,5 @@ export default function ProductsProvider( {children} ) {
         </ProductsContext.Provider>
     )
 }
+
+export default ProductsProvider

@@ -1,15 +1,15 @@
-import ProductCard from "./ProductCard.jsx";
-import {useNavigate} from "react-router";
+import ProductCard from "./ProductCard.js";
 import {useContext, useState} from "react";
-import {ProductsContext} from "../context/ProductsContext.js";
+import {ProductsContext} from "./ProductsContext.js";
+import Link from "next/link";
+import {useRouter} from "next/router";
 
-function ProductList() {
-
-    const navigate = useNavigate();
-
+export default function ProductList() {
     const [maxPrice, setMaxPrice] = useState(999);
 
     const {products} = useContext(ProductsContext);
+
+    const router = useRouter();
 
     const filteredProducts = products.filter(product => product.price < maxPrice);
 
@@ -24,7 +24,7 @@ function ProductList() {
 
             <ul className="product-list">
                 {filteredProducts.map((product) => (
-                    <button key={product.id} onClick={() => navigate("/product/" + product.id)}>
+                    <button key={product.id} onClick={() => router.push("/product/" + product.id)}>
                         <ProductCard product={product}/>
                     </button>
                 ))}
@@ -32,5 +32,3 @@ function ProductList() {
         </>
     );
 }
-
-export default ProductList;

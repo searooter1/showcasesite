@@ -1,7 +1,6 @@
-import {ProductsContext} from "../context/ProductsContext.js";
+import {ProductsContext} from "./ProductsContext.js";
 
-function ProductCard({product}) {
-
+export default function ProductCard({product}) {
     return(
         <div className="product-card">
             <h3>{product.name}</h3>
@@ -10,5 +9,3 @@ function ProductCard({product}) {
         </div>
     );
 }
-
-export default ProductCard;
