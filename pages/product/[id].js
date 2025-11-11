@@ -4,6 +4,7 @@ import {useRouter} from "next/router";
 import Header from "@/components/Header";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Image from "next/image";
 //import ProductCard from "../ui/ProductCard.js";
 
 export default function ProductDetail() {
@@ -30,7 +31,11 @@ export default function ProductDetail() {
                     <h2>{product.name}</h2>
                     <h3>${product.price}</h3>
                     <p>{product.description}</p>
-                    <img src={`/assets/${product.image}`} alt="Product Image"/>
+                    <Image src={`/assets/${product.image}`}
+                           alt="Product Image"
+                           width={300}
+                           height={200}
+                    />
                 </section>
             </main>
             <Footer />
