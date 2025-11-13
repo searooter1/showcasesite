@@ -16,7 +16,7 @@ export default function ProductDetail() {
 
     const {products} = useContext(ProductsContext);
 
-    const product = products[productIndex - 1];
+    const product = id ? products.find(product => product.id === id) : null;
 
     if (!product) {
         return <p>Product not found.</p>;
@@ -28,7 +28,7 @@ export default function ProductDetail() {
             <Navbar links={['Home', 'Products']} />
             <main className="content">
                 <section className="card">
-                    <h2>{product.name}</h2>
+                    <h2>{product.title}</h2>
                     <h3>${product.price}</h3>
                     <p>{product.description}</p>
                     <Image src={`/assets/${product.image}`}
