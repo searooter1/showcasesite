@@ -52,7 +52,7 @@ export async function getServerSideProps({query}) {
     const envId = process.env.CONTENTFUL_ENV || 'master';
     const contentType = 'product';
 
-    const limit= 4; // Number of posts per page
+    const limit= 2; // Number of posts per page
     const page = parseInt(query.page || '1', 10);
     const skip = (page - 1) * limit;
 

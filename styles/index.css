@@ -279,3 +279,19 @@ select:hover {
   border-color: var(--brand);
 }
 
+.pagination {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.pagination button {
+  min-height: 42px;
+}
+
+.pagination button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
