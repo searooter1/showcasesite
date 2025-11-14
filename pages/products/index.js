@@ -28,10 +28,6 @@ function ProductsPage({products, error, page, totalProducts, totalPages}) {
 
     return (
         <>
-        <div className="app-container">
-            <Header title="Product Showcase" />
-            <Navbar links={['Home', 'Products']} />
-            <main className="content">
                 {error ? (
                     <p role="alert">{error}</p>
                 ) : (
@@ -45,9 +41,6 @@ function ProductsPage({products, error, page, totalProducts, totalPages}) {
                         />
                     </>
                 )}
-            </main>
-            <Footer />
-        </div>
         </>
     );
 }
