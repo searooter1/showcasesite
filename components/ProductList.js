@@ -5,19 +5,16 @@ import Link from "next/link";
 import {useRouter} from "next/router";
 
 export default function ProductList({page, totalProducts, totalPages, onPageChange}) {
-    const [maxPrice, setMaxPrice] = useState(999);
 
     const {products, setProducts} = useContext(ProductsContext);
 
     const router = useRouter();
 
-    const filteredProducts = products.filter(product => product.price < maxPrice);
-
     return(
         <>
 
             <ul className="product-list">
-                {filteredProducts.map((product) => (
+                {products.map((product) => (
                     <li key={product.id}>
                         <button key={product.id} onClick={() => router.push("/products/" + product.id)}>
                             <ProductCard product={product}/>

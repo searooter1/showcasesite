@@ -1,16 +1,22 @@
 import {ProductsContext} from "@/components/ProductsContext";
-import {useContext, useEffect} from "react";
+import {useContext, useEffect, useState} from "react";
 import ProductFilter from "@/components/ProductFilter";
 import ProductList from "@/components/ProductList";
+import {router} from "next/client";
 
 export default function CategoryPage( { products, error, category, page, totalProducts, totalPages}){
 
     const {setProducts} = useContext(ProductsContext);
+    const [selectedCategory, setSelectedCategory] = useState(router.query.Category || '');
 
     useEffect(()=>{
         if(products) setProducts(products);
     }, [products, setProducts]);
 
+    const handlePageChange = (newPage) => {
+        const categoryForUrl = selectedCategory || router.query.Category;
+        router.push(`/categories/${encodeURIComponent(categoryForUrl)}?page=${newPage}`);
+    }
 
     return (
         <div className={'content'}>
@@ -24,6 +30,7 @@ export default function CategoryPage( { products, error, category, page, totalPr
                         page={page}
                         totalProducts={totalProducts}
                         totalPages={totalPages}
+                        onPageChange={handlePageChange}
                     />
                 )}
             </section>
