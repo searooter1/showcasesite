@@ -6,6 +6,7 @@ import {ProductsContext} from "@/components/ProductsContext";
 import {useContext, useEffect} from "react";
 import {useRouter} from "next/router";
 import {error} from "next/dist/build/output/log";
+import ProductFilter from "@/components/ProductFilter";
 
 function ProductsPage({products, error, page, totalProducts, totalPages}) {
 
@@ -26,6 +27,7 @@ function ProductsPage({products, error, page, totalProducts, totalPages}) {
     }
 
     return (
+        <>
         <div className="app-container">
             <Header title="Product Showcase" />
             <Navbar links={['Home', 'Products']} />
@@ -33,16 +35,20 @@ function ProductsPage({products, error, page, totalProducts, totalPages}) {
                 {error ? (
                     <p role="alert">{error}</p>
                 ) : (
-                    <ProductList
+                    <>
+                        <section className={'card'}><ProductFilter/></section>
+                        <ProductList
                         page={page}
-                        totalPages={totalPages}
-                        totalProducts={totalProducts}
-                        onPageChange={handlePageChange}
-                    />
+                            totalPages={totalPages}
+                            totalProducts={totalProducts}
+                            onPageChange={handlePageChange}
+                        />
+                    </>
                 )}
             </main>
             <Footer />
         </div>
+        </>
     );
 }
 
