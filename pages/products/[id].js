@@ -31,7 +31,7 @@ export default function ProductDetail() {
                     <h2>{product.title}</h2>
                     <h3>${product.price}</h3>
                     <p>{product.description}</p>
-                    <Image src={`/assets/${product.image}`}
+                    <Image src={product.image}
                            alt="Product Image"
                            width={300}
                            height={200}

@@ -74,13 +74,15 @@ export async function getServerSideProps({query}) {
             console.log("No published products from contentful api");
         }
 
+        const assets = data.includes?.Asset || [];
+
         const products = (data.items || []).map((item) => ({
-            id: item.sys.id,
-            title: item.fields.title,
-            author: item.fields.author,
-            description: item.fields.description,
-            image: item.fields.image?.fields?.file?.url || null,
-            price: Number(item.fields.price),
+                id: item.sys.id,
+                title: item.fields.title,
+                author: item.fields.author,
+                description: item.fields.description,
+                price: Number(item.fields.price),
+                image: item.fields.image?.fields?.file?.url || null
         }));
 
         const totalProducts = data.total || 0;
