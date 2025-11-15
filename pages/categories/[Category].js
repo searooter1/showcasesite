@@ -80,13 +80,25 @@ export async function getServerSideProps({ props, query}){
         }
 
         const data = await response.json();
-        const products = (data.items || []).map((item) => ({
+
+        const assets = data.includes?.Asset || [];
+
+        function resolveAsset(id) {
+            const asset = assets.find(a => a.sys.id === id);
+            return asset?.fields?.file?.url
+                ? "https:" + asset.fields.file.url
+                : null;
+        }
+
+        const products = data.items.map(item => ({
             id: item.sys.id,
             title: item.fields.title,
             author: item.fields.author,
             description: item.fields.description,
-            image: item.fields.image?.fields?.file?.url || null,
             price: Number(item.fields.price),
+            image: item.fields.image
+                ? resolveAsset(item.fields.image.sys.id)
+                : null
         }));
 
         const totalProducts = data.total || 0;
