@@ -4,7 +4,7 @@ import defaultImage from '../public/assets/images/defaultImage.jpg';
 
 
 export default function ProductCard({product}) {
-    const safeImage = product.image || defaultImage;
+    const safeImage = product?.image || defaultImage;
     return(
         <div className="product-card">
             <h2>{product.title}</h2>
