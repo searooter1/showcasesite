@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
     }, []);
 
     const login = (email, password) => {
-        return fetch(`/api/auth/logi`, {
+        return fetch(`/api/auth/login`, {
             method: 'POST',
             headers: {'content-type': 'application/json'},
             body: JSON.stringify({ email, password }),

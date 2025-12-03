@@ -1,10 +1,10 @@
 import {useContext, useState} from "react";
-import {AuthContext} from "@/components/authContext";
+import {AuthContext} from "@/components/AuthContext";
 
 export default function LoginForm(){
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [login] = useContext(AuthContext);
+    const { login } = useContext(AuthContext);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
