@@ -1,5 +1,5 @@
 import {findUserByEmail, generateToken, verifyPassword} from "@/lib/auth";
-const cookie = require('cookie');
+import * as cookie from "cookie";
 
 export default function handler(req, res){
 

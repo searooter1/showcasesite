@@ -1,4 +1,4 @@
-const cookie = require('cookie');
+import * as cookie from "cookie";
 
 export default function handler(req, res){
     //remove cookie
