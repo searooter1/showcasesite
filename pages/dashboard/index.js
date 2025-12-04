@@ -44,19 +44,11 @@ export default function Dashboard(){
                         View all system posts
                     </button>
                 </Link>
-
-                <button disabled style={{opacity: 0.5}}>
-                    Manager Users (possibly in 12.2)
-                </button>
-
-                <button disabled style={{opacity: 0.5}}>
-                    Site Settings (Time constraints - possibly in 13.1)
-                </button>
             </div>
 
             <div style={{marginTop: '1rem', padding: '1rem', background: '#fDfD9ff', borderRadius: '8px', fondSize: '0.9rem'}}>
                 <p><strong>Admin Legend</strong></p>
-                <ul style={{margin: "0.5rem 0", paddingLeft: '1`.2rem'}}>
+                <ul style={{margin: "0.5rem 0", paddingLeft: '1.2rem'}}>
                     <li>You can edit or delete <strong>any</strong> product from the products page</li>
                     <li>Authors can edit and delete <strong>only</strong> their own products</li>
                     <li>all actions in this lab are secured with jwt + RBAC</li>
