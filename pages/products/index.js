@@ -9,7 +9,6 @@ import {error} from "next/dist/build/output/log";
 import ProductFilter from "@/components/ProductFilter";
 
 function ProductsPage({products, error, page, totalProducts, totalPages}) {
-
     const {setProducts} = useContext(ProductsContext);
     const router = useRouter();
 
@@ -21,26 +20,21 @@ function ProductsPage({products, error, page, totalProducts, totalPages}) {
         router.push(`/products?page=${newPage}`);
     }
 
-    if(products){
-        console.log("Setting products in context");
-        setProducts(products);
-    }
-
     return (
         <>
-                {error ? (
-                    <p role="alert">{error}</p>
-                ) : (
-                    <>
-                        <section className={'card'}><ProductFilter/></section>
-                        <ProductList
+            {error ? (
+                <p role="alert">{error}</p>
+            ) : (
+                <>
+                    <section className={'card'}><ProductFilter/></section>
+                    <ProductList
                         page={page}
-                            totalPages={totalPages}
-                            totalProducts={totalProducts}
-                            onPageChange={handlePageChange}
-                        />
-                    </>
-                )}
+                        totalPages={totalPages}
+                        totalProducts={totalProducts}
+                        onPageChange={handlePageChange}
+                    />
+                </>
+            )}
         </>
     );
 }

@@ -243,6 +243,18 @@ img {
   margin: 0;
 }
 
+.product-card {
+  outline: 3px solid #000000;
+  outline-offset: -3px; /* keeps outline tight */
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.product-card:hover {
+  outline-color: #050709;
+  cursor: pointer;
+}
+
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_text/Wrapping_breaking_text */
 .product-card h3 {
   margin-bottom: var(--space-2);

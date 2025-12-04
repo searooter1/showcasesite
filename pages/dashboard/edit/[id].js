@@ -1,5 +1,5 @@
 import {useContext, useEffect, useState} from "react";
-import {AuthContext} from "@/components/authContext";
+import {AuthContext} from "@/components/AuthContext";
 import {CategoryContext} from "@/components/CategoryContext";
 import {useRouter} from "next/router";
 

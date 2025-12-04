@@ -1,27 +1,87 @@
 import ProductCard from "./ProductCard.js";
-import {useContext, useState} from "react";
-import {ProductsContext} from "./ProductsContext.js";
+import { useContext } from "react";
+import { ProductsContext } from "./ProductsContext.js";
 import Link from "next/link";
-import {useRouter} from "next/router";
+import { useRouter } from "next/router";
+import { AuthContext } from "@/components/AuthContext";
 
-export default function ProductList({page, totalProducts, totalPages, onPageChange}) {
-
-    const {products, setProducts} = useContext(ProductsContext);
+export default function ProductList({ page, totalPages, onPageChange }) {
+    const { products, setProducts } = useContext(ProductsContext);
+    const { user } = useContext(AuthContext);
 
     const router = useRouter();
 
-    return(
-        <>
+    const handleDelete = async (productId) => {
+        if (!confirm('Confirm Delete?')) return;
 
+        try {
+            const response = await fetch(`/api/products?id=${productId}`, { method: "DELETE" });
+
+            if (response.ok) {
+                handleRemove(productId);
+            } else {
+                alert('Failed to delete product');
+            }
+        } catch (err) {
+            alert('Network error: failed to delete product');
+        }
+    }
+
+    const handleRemove = (productId) => {
+        // Always update state based on previous value
+        setProducts(prevProducts => prevProducts.filter(p => p.id !== productId));
+        console.log("Removing " + productId);
+    }
+
+    return (
+        <>
             <ul className="product-list">
-                {products.map((product) => (
+                {products.map(product => (
                     <li key={product.id}>
-                        <button key={product.id} onClick={() => router.push("/products/" + product.id)}>
-                            <ProductCard product={product}/>
-                        </button>
+                        <div className="product-wrapper">
+                            {/* Clickable area for viewing the product */}
+                            <div
+                                className="product-card-click"
+                                onClick={() => router.push("/products/" + product.id)}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <ProductCard product={product} />
+                            </div>
+
+                            {/* Admin / author actions */}
+                            {(product.author === user?.email || user?.role === "admin") && (
+                                <div className="action-buttons">
+                                    <Link
+                                        href={`/dashboard/edit/${product.id}`}
+                                        onClick={e => e.stopPropagation()}
+                                    >
+                                        Edit
+                                    </Link>
+                                    <button
+                                        onClick={e => {
+                                            e.stopPropagation();
+                                            handleDelete(product.id);
+                                        }}
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            )}
+
+                            {/* Remove button */}
+                            <button
+                                onClick={e => {
+                                    e.stopPropagation();
+                                    handleRemove(product.id);
+                                }}
+                            >
+                                Remove
+                            </button>
+                        </div>
                     </li>
                 ))}
             </ul>
+
             <div className="pagination">
                 <button disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
                     Previous
