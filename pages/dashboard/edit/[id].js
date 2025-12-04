@@ -14,7 +14,8 @@ export default function EditProduct(){
     const [body, setBody] = useState('');
     const [author, setAuthor] = useState('');
     const [error, setError] = useState('');
-    const [category, setCategory] = useState('');
+    //const [category, setCategory] = useState('');
+    const [price, setPrice] = useState('');
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
@@ -42,13 +43,13 @@ export default function EditProduct(){
                 }
 
                 setProduct(found);
-                setTitle(found.author);
+                setTitle(found.title);
                 setBody(found.body);
                 setAuthor(found.author);
-                setCategory(found.category);
+                setPrice(found.price);
             }
             catch(err){
-                setError("Failed to load product" + error.message);
+                setError("Failed to load product" + err.message);
             }
         };
         fetchProduct();
@@ -57,7 +58,7 @@ export default function EditProduct(){
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!title || !body || !author || !category) return setError("Title and body are required");
+        if (!title || !body || !author || !price) return setError("Title, body and price are required");
 
         setSaving(true);
         setError('');
@@ -66,7 +67,12 @@ export default function EditProduct(){
             const res = await fetch(`/api/products`, {
                 method: "PUT",
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(id, title, body, author, category)
+                body: JSON.stringify({
+                    id,
+                    title,
+                    body,
+                    author,
+                    price: Number(price)})
             });
 
             if(res.ok){
@@ -76,7 +82,7 @@ export default function EditProduct(){
                 setError(data.error || "Failed to update product");
             }
         } catch (err) {
-            setError("Failed to update product" + error.message);
+            setError("Failed to update product" + err.message);
         } finally {
             setSaving(false);
         }
@@ -87,10 +93,10 @@ export default function EditProduct(){
     if(!product) return <p>No product found</p>;
 
     return (
-        <section className={card}>
-            <h1>Edit POst</h1>
+        <section className={'card'}>
+            <h1>Edit Product</h1>
 
-            <form onSubmit={handleSubmit} className={'product-form'}>
+            <form onSubmit={handleSubmit} className='product-form'>
                 <input
                     type="text"
                     placeholder="Title"
@@ -108,6 +114,16 @@ export default function EditProduct(){
                 />
 
                 <input
+                    type="number"
+                    placeholder="Price"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    required
+                    step="0.01"
+                    style={{padding: '0.5rem'}}
+                />
+
+                <input
                     type={'text'}
                     placeholder={'Author'}
                     value={author}
@@ -115,11 +131,16 @@ export default function EditProduct(){
                     style={{color: '#f0f0f0'}}
                 />
 
+                {/*
                 <select value={category} onChange={(e) => setCategory(e.target.value)}>
                     {categories.map(category => (
                         <option key={category} value={category}>{category}</option>
                     ))}
                 </select>
+                */}
+                <button type="submit" disabled={saving}>
+                    {saving ? 'Saving...' : 'Update Post'}
+                </button>
 
             </form>
         </section>

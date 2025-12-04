@@ -3,10 +3,11 @@ import {verifyToken} from "@/lib/auth";
 export default async function handler(req, res) {
 
     //ENV
-    const SPACE = process.env.CONTENTFUL_SPACE_ID;
+    const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
     const CDA_TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN;
     const CMA_TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
     const ENV = 'master';
+    const LOCALE = 'en-US';
 
     // Make sure user is authed to do any of these api req
     function requireAuth(handler) {
@@ -21,11 +22,10 @@ export default async function handler(req, res) {
         };
     }
 
-
     // Get products
     if (req.method === 'GET') {
         try {
-            const url = `https://cdn.contentful.com/spaces/${SPACE_ID}/environments/${ENV}/entries?content_type=post&access_token=${CDA_TOKEN}`;
+            const url = `https://cdn.contentful.com/spaces/${SPACE_ID}/environments/${ENV}/entries?content_type=product&access_token=${CDA_TOKEN}`;
             const response = await fetch(url);
             if (!response.ok) {
                 throw new Error('Failed to fetch products: ' + response.status);
@@ -73,7 +73,6 @@ export default async function handler(req, res) {
                                     title: {[LOCALE]: title},
                                     body: {[LOCALE]: body},
                                     author: {[LOCALE]: finalAuthor},
-                                    category: {[LOCALE]: category},
                                     price: price
                                 }
                             }
@@ -119,8 +118,8 @@ export default async function handler(req, res) {
     // Edit product
     if (req.method === 'PUT') {
         return requireAuth(async (req, res) => {
-            const {id, title, body, author, category, price} = req.body || {};
-            if (!id || !title || !body || !author || !category || !price) {
+            const {id, title, body, author, price} = req.body || {};
+            if (!id || !title || !body || !author || !price) {
                 return res.status(400).json({error: "Missing required fields"});
             }
 
@@ -160,7 +159,6 @@ export default async function handler(req, res) {
                                 title: {[LOCALE]: title},
                                 body: {[LOCALE]: body},
                                 author: {[LOCALE]: author},
-                                category: {[LOCALE]: category},
                                 price: price
                             }
                         })
