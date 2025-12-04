@@ -1,7 +1,8 @@
-import {AuthContext} from "@/components/authContext";
+
 import {useContext, useEffect} from "react";
 import {useRouter} from "next/router";
 import Link from "next/link";
+import {AuthContext} from "@/components/AuthContext";
 
 export default function Dashboard(){
     const {user, loading} = useContext(AuthContext);
