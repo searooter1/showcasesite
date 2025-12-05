@@ -2,10 +2,12 @@ import {useContext, useEffect, useState} from "react";
 import {AuthContext} from "@/components/AuthContext";
 import {CategoryContext} from "@/components/CategoryContext";
 import {useRouter} from "next/router";
+import {ProductsContext} from "@/components/ProductsContext";
 
 export default function EditProduct(){
     const {user, loading} = useContext(AuthContext);
     const { categories } = useContext(CategoryContext);
+    const { products, setProducts } = useContext(ProductsContext);
     const router = useRouter();
     const { id } = router.query;
 
@@ -76,6 +78,13 @@ export default function EditProduct(){
             });
 
             if(res.ok){
+                setProducts(prev =>
+                    prev.map(p =>
+                        p.id === id
+                            ? { ...p, title, description: body, price: Number(price), author }
+                            : p
+                    )
+                );
                 router.push("/products");
             }else{
                 const data = await res.json();
