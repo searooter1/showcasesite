@@ -76,7 +76,7 @@ export default function EditProduct(){
             });
 
             if(res.ok){
-                router.push("/blog");
+                router.push("/products");
             }else{
                 const data = await res.json();
                 setError(data.error || "Failed to update product");

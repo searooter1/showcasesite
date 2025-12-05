@@ -35,8 +35,8 @@ export default async function handler(req, res) {
                 id: item.sys.id,
                 title: item.fields.title,
                 author: item.fields.author,
-                description: item.fields.description,
-                price: item.price,
+                body: item.fields.description,
+                price: item.fields.price,
                 image: item.fields.image?.fields?.file?.url || null,
                 sys: {version: item.sys.version},
             }));
@@ -71,9 +71,9 @@ export default async function handler(req, res) {
                                 content_type_id: 'product',
                                 fields: {
                                     title: {[LOCALE]: title},
-                                    body: {[LOCALE]: body},
+                                    description: {[LOCALE]: body},
                                     author: {[LOCALE]: finalAuthor},
-                                    price: price
+                                    price: {[LOCALE]: price}
                                 }
                             }
                         )
@@ -157,9 +157,9 @@ export default async function handler(req, res) {
                         body: JSON.stringify({
                             fields: {
                                 title: {[LOCALE]: title},
-                                body: {[LOCALE]: body},
+                                description: {[LOCALE]: body},
                                 author: {[LOCALE]: author},
-                                price: price
+                                price: {[LOCALE]: Number(price)}
                             }
                         })
                     });
@@ -215,7 +215,7 @@ export default async function handler(req, res) {
                 }
 
                 // remove the published version
-                await fetch(`https://api.contentful.com/spaces/${ENV}/environments/${ENV}/entries/${id}/published`,
+                await fetch(`https://api.contentful.com/spaces/${SPACE_ID}/environments/${ENV}/entries/${id}/published`,
                     {
                         method: 'DELETE',
                         headers: {Authorization: `Bearer ${CMA_TOKEN}`,}
@@ -223,7 +223,7 @@ export default async function handler(req, res) {
                 );
 
                 // now remove the entry completely
-                await fetch(`https://api.contentful.com/spaces/${ENV}/environments/${ENV}/entries/${id}`,
+                await fetch(`https://api.contentful.com/spaces/${SPACE_ID}/environments/${ENV}/entries/${id}`,
                     {
                         method: 'DELETE',
                         headers: {Authorization: `Bearer ${CMA_TOKEN}`,}
