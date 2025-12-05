@@ -238,14 +238,13 @@ img {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /*  https://developer.mozilla.org/en-US/docs/Web/CSS/repeat*/
   gap: var(--space-4);
-  list-style: none; /* to remove list dots */
+  list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .product-card {
-  outline: 3px solid #000000;
-  outline-offset: -3px; /* keeps outline tight */
+  outline-offset: -3px;
   border-radius: 5px;
   padding: 10px;
 }

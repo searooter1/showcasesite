@@ -39,24 +39,25 @@ export default function ProductList({ page, totalPages, onPageChange }) {
                 {products.map(product => (
                     <li key={product.id}>
                         <div className="product-wrapper">
-                            {/* Clickable area for viewing the product */}
-                            <div
+                            <button
                                 className="product-card-click"
                                 onClick={() => router.push("/products/" + product.id)}
                                 style={{ cursor: "pointer" }}
                             >
                                 <ProductCard product={product} />
-                            </div>
+                            </button>
 
                             {/* Admin / author actions */}
                             {(product.author === user?.email || user?.role === "admin") && (
                                 <div className="action-buttons">
-                                    <Link
-                                        href={`/dashboard/edit/${product.id}`}
-                                        onClick={e => e.stopPropagation()}
-                                    >
-                                        Edit
-                                    </Link>
+                                    <button>
+                                        <Link
+                                            href={`/dashboard/edit/${product.id}`}
+                                            onClick={e => e.stopPropagation()}
+                                        >
+                                            Edit
+                                        </Link>
+                                    </button>
                                     <button
                                         onClick={e => {
                                             e.stopPropagation();
